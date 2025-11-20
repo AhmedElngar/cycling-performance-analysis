@@ -1,0 +1,103 @@
+Loading data from: cycling.txt
+Loaded. Shape: (3496, 5)
+Columns: ['all_riders', 'rider_class', 'stage', 'points', 'stage_class']
+
+--- Quick inspection ---
+   all_riders rider_class stage  points stage_class
+Tadej Pogačar All Rounder    X1      15        flat
+Tadej Pogačar All Rounder    X2     219       hills
+Tadej Pogačar All Rounder    X3      34        flat
+Tadej Pogačar All Rounder    X4     264       hills
+Tadej Pogačar All Rounder    X6     114       hills
+Tadej Pogačar All Rounder    X7     274       hills
+Tadej Pogačar All Rounder    X8      50        flat
+Tadej Pogačar All Rounder    X9      50        flat
+
+Missing values per column:
+ all_riders     0
+rider_class    0
+stage          0
+points         0
+stage_class    0
+dtype: int64
+
+Unique rider_class values: ['All Rounder', 'Sprinter', 'Climber', 'Unclassed']
+Categories (4, object): ['All Rounder', 'Climber', 'Sprinter', 'Unclassed']
+Unique stage_class values: ['flat', 'hills', 'mount']
+Categories (3, object): ['flat', 'hills', 'mount']
+Stages (ordered): ['X1', 'X2', 'X3', 'X4', 'X6', 'X7', 'X8', 'X9', 'X10', 'X11', 'X12', 'X14', 'X15', 'X16', 'X17', 'X18', 'X19', 'X20', 'X21']
+
+Points summary:
+ count    3496.000000
+mean       12.385297
+std        36.285334
+min         0.000000
+25%         0.000000
+50%         0.000000
+75%         8.000000
+max       304.000000
+Name: points, dtype: float64
+Saved: plots\hist_points.png
+Saved: plots\box_rider_class.png
+Saved: plots\box_stage_class.png
+Saved: plots\top15_riders.png
+Saved: plots\line_top8.png
+Saved: plots\heatmap_top25.png
+
+Saved static plots to plots/
+Saved interactive HTML plots to plots/
+
+--- Statistical tests ---
+
+ANOVA (points ~ rider_class):
+                      sum_sq      df       F  PR(>F)
+C(rider_class)   314893.689     3.0  85.505     0.0
+Residual        4286712.315  3492.0     NaN     NaN
+
+Tukey HSD (rider_class):
+      Multiple Comparison of Means - Tukey HSD, FWER=0.05      
+==============================================================
+   group1     group2  meandiff p-adj   lower    upper   reject
+--------------------------------------------------------------
+All Rounder   Climber  -17.518    0.0 -24.1259   -10.91   True
+All Rounder  Sprinter  -22.651    0.0 -28.9618 -16.3402   True
+All Rounder Unclassed -31.2676    0.0  -36.636 -25.8993   True
+    Climber  Sprinter   -5.133 0.1012 -10.9016   0.6355  False
+    Climber Unclassed -13.7497    0.0 -18.4687  -9.0306   True
+   Sprinter Unclassed  -8.6166    0.0 -12.9096  -4.3236   True
+--------------------------------------------------------------
+
+Kruskal-Wallis (rider_class): H = 330.201, p = 0.0000
+
+ANOVA (points ~ stage_class):
+                      sum_sq      df      F  PR(>F)
+C(stage_class)      635.925     2.0  0.241   0.786
+Residual        4600970.079  3493.0    NaN     NaN
+
+Kruskal-Wallis (stage_class): H = 9.515, p = 0.0086
+
+Two-way ANOVA (points ~ rider_class * stage_class):
+                                     sum_sq      df       F  PR(>F)
+C(rider_class)                  314893.689     3.0  92.816   0.000
+C(stage_class)                     635.925     2.0   0.281   0.755
+C(rider_class):C(stage_class)   346064.618     6.0  51.002   0.000
+Residual                       3940011.771  3484.0     NaN     NaN
+
+Eta-squared (rider_class):
+ C(rider_class)    0.068
+Residual          0.932
+Name: sum_sq, dtype: float64
+
+Eta-squared (stage_class):
+ C(stage_class)    0.0
+Residual          1.0
+Name: sum_sq, dtype: float64
+
+Eta-squared (two-way):
+ C(rider_class)                   0.068
+C(stage_class)                   0.000
+C(rider_class):C(stage_class)    0.075
+Residual                         0.856
+Name: sum_sq, dtype: float64
+
+Analysis complete. Inspect PNG and HTML files in the 'plots/' folder.
